@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammed Ajetayo Abdulazeez — Data Portfolio</title>
+<meta name="description" content="Data analyst and engineer. Power BI, SQL, Python. Projects across finance, healthcare, and energy.">
+<meta name="author" content="Muhammed Ajetayo Abdulazeez">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muhammed Ajetayo Abdulazeez — Data Portfolio">
+<meta property="og:description" content="Data analyst and engineer. Power BI, SQL, Python. Projects across finance, healthcare, and energy.">
+<meta property="og:url" content="https://arjeytayor.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128202;</text></svg>">
+</head>
+<body>
+<style>
+  :root {
+    --bg: #0B0E14;
+    --bg-raised: #131826;
+    --bg-raised-hover: #171E2E;
+    --rule: #232A3D;
+    --text: #E7E4DC;
+    --text-dim: #8B93A7;
+    --accent: #D9A94C;
+    --accent-dim: #6B5730;
+    --good: #5FBF8F;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", "Roboto Mono", Consolas, monospace;
+    --sans: -apple-system, "Segoe UI", system-ui, Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #EEF0F4;
+      --bg-raised: #FFFFFF;
+      --bg-raised-hover: #F7F8FB;
+      --rule: #D5D9E2;
+      --text: #161B26;
+      --text-dim: #545E75;
+      --accent: #A9701F;
+      --accent-dim: #EAD8B4;
+      --good: #2F8F5B;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B0E14; --bg-raised: #131826; --bg-raised-hover: #171E2E;
+    --rule: #232A3D; --text: #E7E4DC; --text-dim: #8B93A7;
+    --accent: #D9A94C; --accent-dim: #6B5730; --good: #5FBF8F;
+  }
+  :root[data-theme="light"] {
+    --bg: #EEF0F4; --bg-raised: #FFFFFF; --bg-raised-hover: #F7F8FB;
+    --rule: #D5D9E2; --text: #161B26; --text-dim: #545E75;
+    --accent: #A9701F; --accent-dim: #EAD8B4; --good: #2F8F5B;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { overflow-x: hidden; }
+
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ---------- ticker ---------- */
+  .ticker-bar {
+    width: 100%;
+    background: var(--bg-raised);
+    border-bottom: 1px solid var(--rule);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-track {
+    display: inline-flex;
+    animation: scroll-left 38s linear infinite;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    padding: 9px 0;
+  }
+  .ticker-track span {
+    padding: 0 22px;
+    color: var(--text-dim);
+    border-right: 1px solid var(--rule);
+  }
+  .ticker-track span b { color: var(--accent); font-weight: 600; }
+  @keyframes scroll-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; }
+  }
+
+  /* ---------- header ---------- */
+  header {
+    padding: 56px 0 36px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(28px, 5vw, 42px);
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+    margin: 0 0 12px;
+    text-wrap: balance;
+  }
+  .role-line {
+    font-size: 16px;
+    color: var(--text-dim);
+    margin: 0 0 22px;
+    max-width: 60ch;
+  }
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  .contact-row a { text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 1px; }
+  .contact-row a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--good);
+  }
+  .status-pill::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--good);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 20%, transparent);
+  }
+
+  /* ---------- stats strip ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 28px 0 0;
+  }
+  .stat {
+    background: var(--bg-raised);
+    padding: 16px 18px;
+  }
+  .stat .n {
+    font-family: var(--mono);
+    font-size: clamp(18px, 2.6vw, 24px);
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    display: block;
+  }
+  .stat .l {
+    font-size: 11.5px;
+    color: var(--text-dim);
+    letter-spacing: 0.03em;
+    margin-top: 4px;
+    display: block;
+  }
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ---------- section labels ---------- */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin: 56px 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ---------- project panels ---------- */
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 720px) {
+    .projects { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--bg-raised);
+    border: 1px solid var(--rule);
+    padding: 20px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .panel:hover { background: var(--bg-raised-hover); border-color: var(--accent-dim); }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .panel-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .panel h3 {
+    font-family: var(--mono);
+    font-size: 16.5px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    letter-spacing: -0.005em;
+  }
+  .panel p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-dim);
+    margin: 0 0 16px;
+    flex: 1;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    color: var(--text-dim);
+    border: 1px solid var(--rule);
+    padding: 3px 7px;
+  }
+  .panel-link {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    text-decoration: none;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+  }
+  .panel-link:hover { text-decoration: underline; }
+
+  /* ---------- experience strip ---------- */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 18px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .exp-row:last-child { border-bottom: none; }
+  .exp-when {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    padding-top: 2px;
+  }
+  .exp-what b { font-size: 14.5px; }
+  .exp-what .co { color: var(--text-dim); font-size: 13.5px; }
+  .exp-what p { font-size: 13.5px; color: var(--text-dim); margin: 6px 0 0; line-height: 1.55; }
+  @media (max-width: 560px) {
+    .exp-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  /* ---------- footer ---------- */
+  footer {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+</style>
+
+<div class="ticker-bar">
+  <div class="ticker-track" aria-hidden="true">
+    <span><b>PYTHON</b> pandas / scikit-learn / XGBoost</span>
+    <span><b>POWER BI</b> DAX calc groups / RLS / incremental refresh</span>
+    <span><b>AI/LLM</b> Claude / NVIDIA NIM / vector search</span>
+    <span><b>SQL</b> star schema / window functions</span>
+    <span><b>FINANCE</b> equity / bonds / forex / crypto screening</span>
+    <span><b>CI/CD</b> GitHub Actions / pytest</span>
+    <span><b>PYTHON</b> pandas / scikit-learn / XGBoost</span>
+    <span><b>POWER BI</b> DAX calc groups / RLS / incremental refresh</span>
+    <span><b>AI/LLM</b> Claude / NVIDIA NIM / vector search</span>
+    <span><b>SQL</b> star schema / window functions</span>
+    <span><b>FINANCE</b> equity / bonds / forex / crypto screening</span>
+    <span><b>CI/CD</b> GitHub Actions / pytest</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Data / BI / AI Automation — Portfolio</p>
+    <h1>Muhammed Ajetayo Abdulazeez</h1>
+    <p class="role-line">Data Analyst · Power BI Developer · AI Automation Engineer · Finance Specialist — building the production-grade data tools most analysts have to request from a separate team.</p>
+    <div class="contact-row">
+      <span class="status-pill">Open to remote work</span>
+      <a href="https://github.com/arjeytayor" target="_blank" rel="noopener">github.com/arjeytayor</a>
+      <a href="https://www.linkedin.com/in/muhammedajetayo" target="_blank" rel="noopener">linkedin.com/in/muhammedajetayo</a>
+      <a href="mailto:ajetayomuhammed@gmail.com">ajetayomuhammed@gmail.com</a>
+      <span>Lagos, Nigeria</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="n">6</span><span class="l">Production projects</span></div>
+      <div class="stat"><span class="n">2.26M+</span><span class="l">Rows modeled (LendingClub)</span></div>
+      <div class="stat"><span class="n">5</span><span class="l">ISO/RTO grid regions live</span></div>
+      <div class="stat"><span class="n">39</span><span class="l">Sites reconciled daily</span></div>
+    </div>
+  </header>
+
+  <p class="section-label">Independent projects</p>
+  <div class="projects">
+
+    <div class="panel">
+      <div class="panel-head"><h3>StockRadar</h3><span class="panel-num">01</span></div>
+      <p>Multi-factor equity &amp; crypto screener scoring securities on valuation, momentum, and volume — an XGBoost model, full backtesting engine, React dashboard, and automated Telegram alerts, end to end.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">React</span><span class="tag">Telegram Bot API</span></div>
+      <a class="panel-link" href="https://github.com/arjeytayor/StockRadar" target="_blank" rel="noopener">View repository →</a>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>FiscalPulse</h3><span class="panel-num">02</span></div>
+      <p>Cross-asset financial screener spanning equities, fixed income, forex, and crypto in a single unified analytical tool — visualizing how asset classes diverge across macro conditions.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">matplotlib</span><span class="tag">Cross-Asset</span></div>
+      <a class="panel-link" href="https://github.com/arjeytayor/FiscalPulse" target="_blank" rel="noopener">View repository →</a>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>WorldPulse</h3><span class="panel-num">03</span></div>
+      <p>Automated global financial news intelligence pipeline: discovers trending topics, researches via a multi-source agent layer, deduplicates via vector similarity, and delivers daily at 07:00 WAT.</p>
+      <div class="tags"><span class="tag">NVIDIA NIM</span><span class="tag">sentence-transformers</span><span class="tag">GitHub Actions CI/CD</span></div>
+      <a class="panel-link" href="https://github.com/arjeytayor/WorldPulse" target="_blank" rel="noopener">View repository →</a>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>energy-grid-monitor</h3><span class="panel-num">04</span></div>
+      <p>Live US grid demand analytics across 5 ISO/RTO regions via the EIA API — a calculation-group time comparison and Key Influencers AI surfacing the solar duck-curve as the top forecast error driver.</p>
+      <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Key Influencers AI</span><span class="tag">EIA API v2</span></div>
+      <a class="panel-link" href="https://github.com/arjeytayor/energy-grid-monitor" target="_blank" rel="noopener">View repository →</a>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>finance-loan-risk</h3><span class="panel-num">05</span></div>
+      <p>Loan portfolio risk analytics on 2.26M LendingClub loans — aggregation tables, incremental refresh, row-level security, and vintage/cohort analysis at enterprise scale.</p>
+      <div class="tags"><span class="tag">Power BI</span><span class="tag">RLS</span><span class="tag">Incremental Refresh</span><span class="tag">Vintage/Cohort</span></div>
+      <a class="panel-link" href="https://github.com/arjeytayor/finance-loan-risk" target="_blank" rel="noopener">View repository →</a>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>healthcare-patient-flow</h3><span class="panel-num">06</span></div>
+      <p>Hospital patient-flow and 30-day readmission analytics on synthetic EHR data — decomposition trees for root-cause analysis and what-if parameters for scenario modeling.</p>
+      <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Decomposition Tree</span><span class="tag">What-If Params</span></div>
+      <a class="panel-link" href="https://github.com/arjeytayor/healthcare-patient-flow" target="_blank" rel="noopener">View repository →</a>
+    </div>
+
+  </div>
+
+  <p class="section-label">Experience</p>
+  <div class="exp-list">
+    <div class="exp-row">
+      <div class="exp-when">Dec 2025 — Present</div>
+      <div class="exp-what">
+        <b>Stock Control Officer</b> <span class="co">— Justrite Trading International, Lagos</span>
+        <p>Inventory data accuracy, stock valuation, and multi-branch reconciliation across 39 sites on Microsoft Dynamics 365. Self-initiated a Python CLI automation tool after spotting a process inefficiency.</p>
+      </div>
+    </div>
+    <div class="exp-row">
+      <div class="exp-when">Jul 2023 — Jun 2024</div>
+      <div class="exp-what">
+        <b>Admin Officer (NYSC)</b> <span class="co">— Lagos State Ministry of Economic Planning &amp; Budget</span>
+        <p>Built Excel KPI dashboards for senior leadership tracking government project progress across multiple ministry initiatives.</p>
+      </div>
+    </div>
+    <div class="exp-row">
+      <div class="exp-when">2025 — Present</div>
+      <div class="exp-what">
+        <b>Blockchain Content Contributor</b> <span class="co">— Materios Network, Cardano Ecosystem</span>
+        <p>Educational content and community communications on tokenomics and DeFi mechanics. Independently studied Solidity, Cardano eUTxO/Aiken/Plutus, and Solana security concepts.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>M.Sc Finance (in progress), Lagos State University · BSc Economics &amp; Development Studies, FUOYE</span>
+    <span>Last updated August 2026</span>
+  </footer>
+</div>
+</body>
+</html>
